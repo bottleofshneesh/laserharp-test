@@ -12,15 +12,21 @@ jobs:
         env:
           WIFI_SSID_SECRET: ${{ secrets.WIFI_SSID }}
           WIFI_PASSWORD_SECRET: ${{ secrets.WLAN_PASSWORD }}
+          OTA_USER_SECRET: ${{ secrets.OTA_USER }}
+          OTA_PASS_SECRET: ${{ secrets.OTA_PASS }}
         run: |
           python3 - << 'PY'
           import os
           ssid=os.environ.get('WIFI_SSID_SECRET') or 'DEIN_WLAN'
           pw=os.environ.get('WIFI_PASSWORD_SECRET') or 'DEIN_PASSWORT'
+          ota_user=os.environ.get('OTA_USER_SECRET') or 'admin'
+          ota_pass=os.environ.get('OTA_PASS_SECRET') or 'change-me'
           with open('include/wifi_config.h','w') as f:
               f.write('#pragma once\n')
               f.write(f'static const char* WIFI_SSID = {ssid!r};\n'.replace("'",'"'))
               f.write(f'static const char* WIFI_PASS = {pw!r};\n'.replace("'",'"'))
+              f.write(f'static const char* OTA_USER = {ota_user!r};\n'.replace("'",'"'))
+              f.write(f'static const char* OTA_PASS = {ota_pass!r};\n'.replace("'",'"'))
           print('wifi_config.h created')
           PY
       - run: pip install platformio
