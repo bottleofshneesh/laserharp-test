@@ -10,6 +10,7 @@
 
 #include <Arduino.h>
 #include <FS.h>
+#include "USB.h"
 #include "USBMIDI.h"
 
 USBMIDI midi;
@@ -94,6 +95,7 @@ void setup() {
   pinMode(OPAMP_PIN, INPUT);
   analogReadResolution(12);
   midi.begin();
+  USB.begin();
   delay(1000);
   Serial.println("Laserharfe V2 bereit :3");
   Serial.println("GPIO6=Kalibration, GPIO7=Modus ADC/OpAmp");
