@@ -22,8 +22,8 @@ USBMIDI midi;
 
 const int SENSOR_PIN = 4;
 const int OPAMP_PIN = 5;
-const int CAL_BUTTON_PIN = 6;
-const int MODE_BUTTON_PIN = 7;
+const int CAL_BUTTON_PIN = 10;
+const int MODE_BUTTON_PIN = 11;
 const int PITCH_POT_PIN = 8; // Poti Mitte, links 3.3V, rechts GND
 int midiNote = 60; // Basis C4, Poti verschiebt -12 bis +12 Halbtone
 const int MIDI_CHANNEL = 0;
