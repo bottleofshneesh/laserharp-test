@@ -110,6 +110,7 @@ void setup() {
   else Serial.println("\nWLAN nicht verbunden, USB-MIDI geht trotzdem");
   server.on("/", [](){server.send(200,"text/plain","Laserharfe lebt :3 OTA: /update");});
   ElegantOTA.begin(&server);
+  ElegantOTA.setAuth(OTA_USER, OTA_PASS);
   server.begin();
   Serial.println("Laserharfe bereit :3");
   Serial.println("GPIO6=Kalibration, GPIO7=Modus ADC/OpAmp");
