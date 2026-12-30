@@ -143,12 +143,12 @@ void loop() {
 
   if (opAmpMode) {
     // LM393: Sensor hell -> Ausgang HIGH, Hand blockiert -> Ausgang LOW
-    bool blocked = digitalRead(OPAMP_PIN) == LOW;
+    bool blocked = digitalRead(OPAMP_PIN) == HIGH;
     note(blocked);
   } else {
     int value = readSensorAvg();
-    if (!noteOn && value > threshold + hysteresis) note(true);
-    else if (noteOn && value < threshold - hysteresis) note(false);
+    if (!noteOn && value < threshold - hysteresis) note(true);
+    else if (noteOn && value > threshold + hysteresis) note(false);
 
     static unsigned long lastPrint = 0;
     if (millis() - lastPrint > 500) {
