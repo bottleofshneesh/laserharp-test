@@ -10,6 +10,11 @@
 
 #include <Arduino.h>
 #include <FS.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <ElegantOTA.h>
+#include "wifi_config.h"
+WebServer server(80);
 #include "USB.h"
 #include "USBMIDI.h"
 
@@ -97,11 +102,22 @@ void setup() {
   midi.begin();
   USB.begin();
   delay(1000);
-  Serial.println("Laserharfe V2 bereit :3");
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  Serial.print("WLAN");
+  for(int i=0;i<40 && WiFi.status()!=WL_CONNECTED;i++){delay(250);Serial.print(".");}
+  if(WiFi.status()==WL_CONNECTED) Serial.printf("\nIP: %s OTA: http://%s/update\n", WiFi.localIP().toString().c_str(), WiFi.localIP().toString().c_str());
+  else Serial.println("\nWLAN nicht verbunden, USB-MIDI geht trotzdem");
+  server.on("/", [](){server.send(200,"text/plain","Laserharfe lebt :3 OTA: /update");});
+  ElegantOTA.begin(&server);
+  server.begin();
+  Serial.println("Laserharfe bereit :3");
   Serial.println("GPIO6=Kalibration, GPIO7=Modus ADC/OpAmp");
 }
 
 void loop() {
+  server.handleClient();
+  ElegantOTA.loop();
   if (pressed(CAL_BUTTON_PIN, lastCal)) calibrate();
 
   if (pressed(MODE_BUTTON_PIN, lastMode)) {
