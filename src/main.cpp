@@ -9,6 +9,7 @@
 // Licht = ADC niedrig / LM393 Ausgang HIGH, Hand im Strahl = ADC hoch / Ausgang LOW
 
 #include <Arduino.h>
+#include <FS.h>
 #include "USBMIDI.h"
 
 USBMIDI midi;
