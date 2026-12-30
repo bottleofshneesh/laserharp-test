@@ -1,0 +1,31 @@
+name: Build Laserharp
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Create WiFi config from secrets
+        env:
+          WIFI_SSID_SECRET: ${{ secrets.WIFI_SSID }}
+          WIFI_PASSWORD_SECRET: ${{ secrets.WLAN_PASSWORD }}
+        run: |
+          python3 - << 'PY'
+          import os
+          ssid=os.environ.get('WIFI_SSID_SECRET') or 'DEIN_WLAN'
+          pw=os.environ.get('WIFI_PASSWORD_SECRET') or 'DEIN_PASSWORT'
+          with open('include/wifi_config.h','w') as f:
+              f.write('#pragma once\n')
+              f.write(f'static const char* WIFI_SSID = {ssid!r};\n'.replace("'",'"'))
+              f.write(f'static const char* WIFI_PASS = {pw!r};\n'.replace("'",'"'))
+          print('wifi_config.h created')
+          PY
+      - run: pip install platformio
+      - run: pio run -e esp32-s3-devkitc-1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laserharp-firmware
+          path: .pio/build/esp32-s3-devkitc-1/firmware.bin
